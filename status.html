@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Status - Start With Hive</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="container">
+                <!-- Logo Section -->
+                <div class="logo-section">
+                    <img src="https://images.hive.blog/DQmNSxqTaXNEnaTSnXxgth7zX4LasECJg1uRPDHDYFpGB7K/d1763e34-4152-4fea-811f-2c56a51dc0c1%20(1).png" alt="Start With Hive Logo" class="logo">
+                    <h1 class="site-title">Check Application Status</h1>
+                    <div class="underline"></div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="navigation">
+                    <div class="nav-container">
+                        <div class="search-box">
+                            <span class="nav-item" onclick="window.location.href='index.html'">Home</span>
+                        </div>
+                        <button class="btn-primary" onclick="window.location.href='signup.html'">Start Journey</button>
+                        <button class="btn-secondary active">Check Status</button>
+                        <button class="theme-toggle" id="theme-toggle">
+                            <i class="fas fa-sun"></i>
+                        </button>
+                        <button class="mobile-menu-toggle" id="mobile-menu">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </nav>
+
+                <!-- Mobile Menu -->
+                <div class="mobile-menu-content" id="mobile-menu-content">
+                    <div class="mobile-nav-items">
+                        <span class="nav-item" onclick="window.location.href='index.html'">Home</span>
+                        <button class="btn-primary" onclick="window.location.href='signup.html'">Start Journey</button>
+                        <button class="btn-secondary active">Check Status</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Status Check Section -->
+                <section class="status-section">
+                    <div class="status-container">
+                        <h2 class="section-title">
+                            <i class="fas fa-search"></i>
+                            Track Your Application
+                        </h2>
+                        
+                        <!-- Search Form -->
+                        <div class="search-form" id="search-form">
+                            <div class="form-group">
+                                <label for="ticket-number">
+                                    <i class="fas fa-ticket-alt"></i>
+                                    Enter Your Ticket Number
+                                </label>
+                                <div class="search-input-group">
+                                    <input type="text" id="ticket-number" placeholder="Enter your ticket number" maxlength="10">
+                                    <button type="button" class="search-btn" onclick="searchTicket()">
+                                        <i class="fas fa-search"></i>
+                                        Search
+                                    </button>
+                                </div>
+                                <small class="form-note">Enter the 10-character ticket number you received after submitting your application</small>
+                            </div>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="search-loading" class="search-loading" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Searching for your application...</p>
+                        </div>
+
+                        <!-- Results Section -->
+                        <div id="status-results" class="status-results" style="display: none;">
+                            <!-- Results will be populated here -->
+                        </div>
+
+                        <!-- No Results -->
+                        <div id="no-results" class="no-results" style="display: none;">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <h3>No Application Found</h3>
+                            <p>We couldn't find an application with that ticket number. Please check your ticket number and try again.</p>
+                            <div class="no-results-actions">
+                                <button class="btn-primary" onclick="window.location.href='signup.html'">
+                                    <i class="fas fa-plus"></i>
+                                    Submit New Application
+                                </button>
+                                <button class="btn-secondary" onclick="resetSearch()">
+                                    <i class="fas fa-redo"></i>
+                                    Try Again
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="creator-info">
+                    <img src="https://images.hive.blog/DQmYGpJMtGRc55Aw93BWWtYvvddKPNcAqx3CsXLvbxk2dFK/WhatsApp%20Image%202025-08-28%20at%204.52.09%20PM.jpeg" alt="Aftab Irshad" class="creator-avatar">
+                    <p>This website is created by <strong>Aftab Irshad</strong></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="maintenance.js"></script>
+    <script src="script.js"></script>
+    <script src="status.js"></script>
+</body>
+</html>

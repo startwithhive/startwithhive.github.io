@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Journey - Start With Hive</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="container">
+                <!-- Logo Section -->
+                <div class="logo-section">
+                    <img src="https://images.hive.blog/DQmNSxqTaXNEnaTSnXxgth7zX4LasECJg1uRPDHDYFpGB7K/d1763e34-4152-4fea-811f-2c56a51dc0c1%20(1).png" alt="Start With Hive Logo" class="logo">
+                    <h1 class="site-title">Start Your Journey</h1>
+                    <div class="underline"></div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="navigation">
+                    <div class="nav-container">
+                        <div class="search-box">
+                            <span class="nav-item" onclick="window.location.href='index.html'">Home</span>
+                        </div>
+                        <button class="btn-primary active">Start Journey</button>
+                        <button class="btn-secondary" onclick="window.location.href='status.html'">Check Status</button>
+                        <button class="theme-toggle" id="theme-toggle">
+                            <i class="fas fa-sun"></i>
+                        </button>
+                        <button class="mobile-menu-toggle" id="mobile-menu">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </nav>
+
+                <!-- Mobile Menu -->
+                <div class="mobile-menu-content" id="mobile-menu-content">
+                    <div class="mobile-nav-items">
+                        <span class="nav-item" onclick="window.location.href='index.html'">Home</span>
+                        <button class="btn-primary active">Start Journey</button>
+                        <button class="btn-secondary" onclick="window.location.href='status.html'">Check Status</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Signup Form -->
+                <section class="signup-section">
+                    <div class="signup-container">
+                        <h2 class="section-title">
+                            <i class="fas fa-rocket"></i>
+                            Create Your Hive Account
+                        </h2>
+                        
+                        <form id="signup-form" class="signup-form">
+                            <!-- Personal Information -->
+                            <div class="form-group">
+                                <label for="name">
+                                    <i class="fas fa-user"></i>
+                                    Full Name *
+                                </label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="username">
+                                    <i class="fas fa-at"></i>
+                                    Username *
+                                </label>
+                                <input type="text" id="username" name="username" required>
+                                <div class="username-status" id="username-status"></div>
+                                <small class="form-note">This will be your Hive username</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">
+                                    <i class="fas fa-envelope"></i>
+                                    Email Address *
+                                </label>
+                                <input type="email" id="email" name="email" required>
+                                <small class="form-note">You will need to change the login password for this email, so please create a new email account</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password">
+                                    <i class="fas fa-lock"></i>
+                                    Email Password *
+                                </label>
+                                <input type="password" id="password" name="password" required>
+                                <small class="form-note">Password for your email account</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="referral">
+                                    <i class="fas fa-user-friends"></i>
+                                    Referral Username
+                                </label>
+                                <input type="text" id="referral" name="referral" placeholder="Optional">
+                            </div>
+
+                            <!-- Payment Section -->
+                            <div class="payment-section">
+                                <h3>
+                                    <i class="fas fa-credit-card"></i>
+                                    Account Fee Payment
+                                </h3>
+                                
+                                <div class="form-group">
+                                    <label for="payment-method">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                        Select Payment Method *
+                                    </label>
+                                    <select id="payment-method" name="payment-method" required>
+                                        <option value="">Choose Payment Method</option>
+                                    </select>
+                                </div>
+
+                                <div id="payment-details" class="payment-details" style="display: none;">
+                                    <div class="payment-info">
+                                        <div class="payment-address">
+                                            <label>Payment Address/ID:</label>
+                                            <div class="copy-field">
+                                                <input type="text" id="payment-address" readonly>
+                                                <button type="button" class="copy-btn" onclick="copyToClipboard('payment-address')">
+                                                    <i class="fas fa-copy"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="payment-amount">
+                                            <label>Amount:</label>
+                                            <div class="amount-display">
+                                                <span id="payment-amount"></span>
+                                                <span id="payment-currency"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" id="transaction-group" style="display: none;">
+                                    <label for="transaction-id">
+                                        <i class="fas fa-receipt"></i>
+                                        Transaction ID *
+                                    </label>
+                                    <input type="text" id="transaction-id" name="transaction-id" required>
+                                    <small class="form-note">Paste your transaction ID after sending payment</small>
+                                </div>
+                            </div>
+
+                            <!-- Contact Information -->
+                            <div class="form-group">
+                                <label for="receiving-email">
+                                    <i class="fas fa-inbox"></i>
+                                    Receiving Email *
+                                </label>
+                                <input type="email" id="receiving-email" name="receiving-email" required>
+                                <small class="form-note">Email where you want to receive files and updates</small>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="submit-btn" id="submit-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                Submit Application
+                            </button>
+                        </form>
+
+                        <!-- Success Message -->
+                        <div id="success-message" class="success-message" style="display: none;">
+                            <div class="success-content">
+                                <i class="fas fa-check-circle"></i>
+                                <h3>Application Submitted Successfully!</h3>
+                                <p>Your ticket number is:</p>
+                                <div class="ticket-number">
+                                    <span id="generated-ticket"></span>
+                                    <button type="button" class="copy-btn" onclick="copyTicketNumber()">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                </div>
+                                <p class="success-note">
+                                    Please save this ticket number. You can use it to check your application status.
+                                    Your application is currently <strong>Pending</strong> review.
+                                </p>
+                                <div class="success-actions">
+                                    <button class="btn-primary" onclick="window.location.href='status.html'">
+                                        Check Status
+                                    </button>
+                                    <button class="btn-secondary" onclick="window.location.href='index.html'">
+                                        Back to Home
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="creator-info">
+                    <img src="https://images.hive.blog/DQmYGpJMtGRc55Aw93BWWtYvvddKPNcAqx3CsXLvbxk2dFK/WhatsApp%20Image%202025-08-28%20at%204.52.09%20PM.jpeg" alt="Aftab Irshad" class="creator-avatar">
+                    <p>This website is created by <strong>Aftab Irshad</strong></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="maintenance.js"></script>
+    <script src="script.js"></script>
+    <script src="signup.js"></script>
+</body>
+</html>

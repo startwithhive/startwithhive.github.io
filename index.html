@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start With Hive</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="container">
+                <!-- Logo Section -->
+                <div class="logo-section">
+                    <img src="https://images.hive.blog/DQmNSxqTaXNEnaTSnXxgth7zX4LasECJg1uRPDHDYFpGB7K/d1763e34-4152-4fea-811f-2c56a51dc0c1%20(1).png" alt="Start With Hive Logo" class="logo">
+                    <h1 class="site-title">Start With Hive</h1>
+                    <div class="underline"></div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="navigation">
+                    <div class="nav-container">
+                        <div class="search-box">
+                            <span class="nav-item active">Home</span>
+                        </div>
+                        <button class="btn-primary" onclick="window.location.href='signup.html'">Start Journey</button>
+                        <button class="btn-secondary" onclick="window.location.href='status.html'">Check Status</button>
+                        <button class="theme-toggle" id="theme-toggle">
+                            <i class="fas fa-sun"></i>
+                        </button>
+                        <button class="mobile-menu-toggle" id="mobile-menu">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                </nav>
+
+                <!-- Mobile Menu -->
+                <div class="mobile-menu-content" id="mobile-menu-content">
+                    <div class="mobile-nav-items">
+                        <span class="nav-item active">Home</span>
+                        <button class="btn-primary" onclick="window.location.href='signup.html'">Start Journey</button>
+                        <button class="btn-secondary" onclick="window.location.href='status.html'">Check Status</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Important Notice -->
+                <section class="notice-section">
+                    <div class="notice-box">
+                        <h2><i class="fas fa-exclamation-triangle"></i> Important Notice</h2>
+                        <p>It is mandatory to follow the instructions of admins and moderators. Following their rules is essential. Any platform or community can establish their own rules, but these rules must not harm the rules of hive.blog.</p>
+                    </div>
+                </section>
+
+                <!-- Hive Pakistan Rules -->
+                <section class="rules-section">
+                    <h2 class="section-title">Hive Pakistan Rules</h2>
+                    <div class="rules-container" id="hive-rules">
+                        <div class="loading-rules">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Loading community rules...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Verification Process -->
+                <section class="verification-section">
+                    <h2 class="section-title">Hive Pakistan Verification Process</h2>
+                    
+                    <div class="verification-steps">
+                        <div class="step">
+                            <h3><i class="fas fa-users"></i> Step 1: Subscribe to Hive Pakistan Community</h3>
+                            <p>First, you need to subscribe to the Hive Pakistan Community. Click the link below to visit the community page:</p>
+                            <a href="https://hive.blog/trending/hive-114815" target="_blank" class="community-link">
+                                <i class="fas fa-external-link-alt"></i>
+                                Hive Pakistan Community
+                            </a>
+                            <p class="sub-note">Follow Hive Pakistan Rules - Must</p>
+                        </div>
+
+                        <div class="step">
+                            <h3><i class="fas fa-user-plus"></i> Step 2: Create Introduction Post</h3>
+                            <p>First, you need to post an introduction about yourself. In your post, you should hold a paper with your details written on it and post it on the page. If you don't have the paper, you can get it from us.</p>
+                        </div>
+
+                        <div class="step">
+                            <h3><i class="fas fa-download"></i> Verification Page Download</h3>
+                            <p>Simple page that you will get from us:</p>
+                            
+                            <div class="verification-form">
+                                <img src="https://images.hive.blog/DQmSWKUxCbN1cx1gLiX73J52n2RsDQUPgYyzJutCMbWGocu/2.jpeg" alt="Basic Verification Form" class="form-image">
+                                <button class="download-btn" onclick="downloadImage('https://images.hive.blog/DQmSWKUxCbN1cx1gLiX73J52n2RsDQUPgYyzJutCMbWGocu/2.jpeg', 'basic-verification-form.jpeg')">
+                                    <i class="fas fa-download"></i> Download Basic Form
+                                </button>
+                            </div>
+
+                            <div class="verification-option">
+                                <h4><i class="fas fa-user-check"></i> If you have an inviter who is already verified:</h4>
+                                <p>You can get your verification done through this page with your inviter's signature:</p>
+                                
+                                <div class="verification-form">
+                                    <img src="https://images.hive.blog/DQmcvYruSLmsKc9dEwYMdhNFQ7fwmDYndWVanw6tUHLQ2vM/4.jpeg" alt="Inviter Verification Form" class="form-image">
+                                    <button class="download-btn" onclick="downloadImage('https://images.hive.blog/DQmcvYruSLmsKc9dEwYMdhNFQ7fwmDYndWVanw6tUHLQ2vM/4.jpeg', 'inviter-verification-form.jpeg')">
+                                        <i class="fas fa-download"></i> Download Inviter Form
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="verification-option">
+                                <h4><i class="fas fa-id-card"></i> If you don't have anyone:</h4>
+                                <p>You can directly verify through this page. Fill out this format - write the date you're posting on the page, hold it showing your face, and post this page:</p>
+                                
+                                <div class="verification-form">
+                                    <img src="https://images.hive.blog/DQmQFdFq7GPNU1e7x6759yNgRyQeyrsrCoWqbdRa7oHJqQx/1.jpeg" alt="Self Verification Form" class="form-image">
+                                    <button class="download-btn" onclick="downloadImage('https://images.hive.blog/DQmQFdFq7GPNU1e7x6759yNgRyQeyrsrCoWqbdRa7oHJqQx/1.jpeg', 'self-verification-form.jpeg')">
+                                        <i class="fas fa-download"></i> Download Self Verification Form
+                                    </button>
+                                </div>
+
+                                <div class="verification-form">
+                                    <img src="https://images.hive.blog/DQmZZ3HCT8BETvLRjhBRxfgNH8LL2iJRuQETf2HRDXDoqmT/3.jpeg" alt="Additional Verification Form" class="form-image">
+                                    <button class="download-btn" onclick="downloadImage('https://images.hive.blog/DQmZZ3HCT8BETvLRjhBRxfgNH8LL2iJRuQETf2HRDXDoqmT/3.jpeg', 'additional-verification-form.jpeg')">
+                                        <i class="fas fa-download"></i> Download Additional Form
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="creator-info">
+                    <img src="https://images.hive.blog/DQmYGpJMtGRc55Aw93BWWtYvvddKPNcAqx3CsXLvbxk2dFK/WhatsApp%20Image%202025-08-28%20at%204.52.09%20PM.jpeg" alt="Aftab Irshad" class="creator-avatar">
+                    <p>This website is created by <strong>Aftab Irshad</strong></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="maintenance.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
